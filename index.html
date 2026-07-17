@@ -100,8 +100,11 @@
   .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
   @keyframes blink{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
   .wa-bottom{background:#F0F2F5;padding:8px var(--s3);display:flex;align-items:center;gap:9px;flex:0 0 auto}
-  .wa-input{flex:1;background:#fff;border-radius:20px;padding:8px 14px;font-size:14px;color:#9aa0a6}
-  .wa-send{width:36px;height:36px;border-radius:50%;background:var(--wa-header);display:grid;place-items:center;color:#fff;flex:0 0 auto}
+  .wa-input{flex:1;background:#fff;border-radius:20px;padding:9px 14px;font-size:14px;color:var(--negro);border:0;outline:none;font-family:inherit;min-width:0}
+  .wa-input::placeholder{color:#9aa0a6}
+  .wa-input:focus{box-shadow:0 0 0 2px rgba(0,128,105,.25)}
+  .wa-send{width:38px;height:38px;border-radius:50%;background:var(--wa-header);display:grid;place-items:center;color:#fff;flex:0 0 auto;border:0;cursor:pointer;font-size:15px}
+  .wa-send:hover{background:#006b58}
 
   /* ---------- Backstage ---------- */
   .logs{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;max-height:640px;overflow-y:auto;
@@ -194,8 +197,8 @@
         </div>
         <div class="wa-bottom">
           <span style="opacity:.5">😊</span>
-          <div class="wa-input">Escribe un mensaje…</div>
-          <div class="wa-send">➤</div>
+          <input class="wa-input" id="waInput" type="text" placeholder="Escribe un mensaje…" autocomplete="off" maxlength="300" aria-label="Escribe un mensaje como el cliente">
+          <button class="wa-send" id="waSend" aria-label="Enviar">➤</button>
         </div>
       </div>
     </div>
@@ -239,6 +242,7 @@ const logs  = document.getElementById('logs');
 const estado= document.getElementById('estado');
 const TEL   = '+51 987 654 321';
 const SERIE = 'C4V-6040-PE-00123';
+const PORTAL= 'https://sebastianjcv97.github.io/c4v-portal/';
 
 const hora = () => { const d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
 const sleep= ms => new Promise(r=>setTimeout(r,ms));
@@ -321,6 +325,44 @@ async function accion(a, txt){
   if(a==='ver_cert'){
     await msgIn('Aquí tienes tu certificado 📄',{doc:{n:'Certificado-C4V-6040-PE-00123.pdf',s:'PDF · 240 kB'}});
   }
+  if(a==='abrir_portal'){
+    await msgIn('Entra aquí con tu número 👇\n\n🔗 <a href="'+PORTAL+'" target="_blank" rel="noopener">Tu plataforma C4V</a>\n\nEscribes tu número de WhatsApp y listo — <b>sin contraseñas</b>.');
+  }
+  if(a==='ver_curso'){
+    await msgIn('Tu curso te espera en la Academia 🎓\n\n🔗 <a href="'+PORTAL+'#/academia" target="_blank" rel="noopener">Aprender a usar mi máquina</a>\n\nEmpieza por <b>«Bienvenida: Tus Primeros Pasos»</b> — son 10 minutos.');
+  }
+  if(a==='ver_guia'){
+    await msgIn('Aquí la tienes 👇',{doc:{n:'Guia-preinstalacion-C4V.pdf',s:'PDF · 1.2 MB'}});
+    await msgIn('También puedes verla en línea, con <b>checklist interactivo</b> para ir marcando:\n\n🔗 <a href="'+PORTAL+'#/preparacion" target="_blank" rel="noopener">Preparar mi espacio</a>');
+  }
+  if(a==='agendar'){
+    log('n8n','Solicitud de primer corte → agenda del técnico PE');
+    await msgIn('¡Perfecto! 📅 Un técnico te escribe <b>hoy</b> para coordinar tu primer corte acompañado.\n\n💡 Ten a mano una plancha de <b>MDF 3mm</b> y tus gafas de seguridad.');
+  }
+  if(a==='enc_si'){
+    log('Odoo','Encuesta post-ticket: 👍 satisfecho', ['ok','✓ registrado']);
+    await msgIn('¡Gracias! 💪 Nos alegra haberte ayudado.\n\nRecuerda: estamos aquí <b>los 365 días</b>.');
+  }
+  if(a==='enc_no'){
+    log('Odoo','Encuesta post-ticket: 👎 → reabrir + alerta a supervisor', ['warn','⚠ revisar']);
+    await msgIn('Lamento que no quedara bien 😔 <b>Reabrí tu caso</b> y un supervisor lo revisa hoy mismo.\n\nNo te vamos a dejar sin solución.');
+  }
+  if(a==='ver_mant'){
+    await msgIn('Te dejo la guía en video, paso a paso 🎬\n\n🔗 <a href="'+PORTAL+'#/academia" target="_blank" rel="noopener">Curso: Seguridad, Limpieza y Mantenimiento</a>\n\nSon 10 minutos que alargan años la vida de tu máquina.');
+  }
+  if(a==='tomar_trabajo'){
+    log('n8n','Trabajo #B-071 asignado (primera en responder)', ['ok','✓ tomado']);
+    await msgIn('¡Es tuyo! 🙌 Aquí el contacto del cliente:\n\n👤 <b>Renzo Díaz</b>\n📞 +51 9•• ••• 111\n📍 Lima · 200 llaveros MDF 3mm\n\nEscríbele hoy — vino buscando rapidez. ¡Éxitos! 🚀');
+  }
+  if(a==='ver_trabajos'){
+    await msgIn('Mira todos los trabajos disponibles en tu plataforma 👇\n\n🔗 <a href="'+PORTAL+'#/bolsa" target="_blank" rel="noopener">Bolsa de Trabajos C4V</a>');
+  }
+  if(a==='menu_soporte'){
+    await msgIn('Cuéntame qué pasa con tu máquina 🔧\n\nEscríbeme con tus palabras — por ejemplo: <i>«no enciende»</i>, <i>«corta a medias»</i>, <i>«el agua no circula»</i> — y te guío paso a paso.');
+  }
+  if(a==='menu_comercial'){
+    await msgIn('¡Con gusto! 💬 Tenemos <b>6 modelos</b>, desde la 6040 (60×40 cm) hasta la 1610 industrial.\n\nCuéntame <b>qué te gustaría producir</b> y te digo cuál conviene. O si prefieres, una asesora te arma tu cotización:\n\n📞 <b>+51 924 662 205</b>');
+  }
 }
 
 /* ---------- eventos ---------- */
@@ -334,7 +376,7 @@ const EV = {
     log('n8n','Webhook <b>venta_confirmada</b> → disparado');
     log('WhatsApp','Plantilla <b>bienvenida_c4v</b> → '+TEL, ['ok','✓ entregado']);
     await msgIn('¡Gracias por tu compra, <b>María</b>! 🎉 Ya eres parte de la familia C4V.\n\n🔑 <b>Tu número de WhatsApp es tu llave</b> — con él entras a tu plataforma, sin contraseñas.\n\n🏷️ Tu código de máquina: <b>'+SERIE+'</b>\n\nEstamos preparando tu <b>C4V PRO 6040</b> para darle el Certificado de Calidad C4V.',
-      {btns:[{t:'Entrar a mi plataforma',a:''},{t:'Empezar mi capacitación',a:''}]});
+      {btns:[{t:'Entrar a mi plataforma',a:'abrir_portal'},{t:'Empezar mi capacitación',a:'ver_curso'}]});
     await msgIn('Mientras tanto, aquí tienes tu guía para dejar tu espacio listo 👇',
       {doc:{n:'Guia-preinstalacion-C4V.pdf',s:'PDF · 1.2 MB'}, delay:700});
   },
@@ -342,12 +384,23 @@ const EV = {
   async compra_sin(){
     document.getElementById('odooEstado').innerHTML='<span class="pill err">no registrado</span>';
     log('Odoo','Venta <b>S00124</b> confirmada');
-    log('Odoo','Buscando contacto por teléfono <b>+51 900 111 222</b>…');
+    log('Odoo','Buscando contacto por teléfono del cliente…');
     await sleep(500);
-    log('Error','Teléfono <b>NO existe</b> en Odoo → no se puede crear el acceso', ['err','✗ bloqueado']);
-    log('n8n','Webhook detiene la secuencia · notifica al asesor');
-    log('WhatsApp','Aviso interno al asesor de la venta', ['warn','⚠ acción humana']);
-    await msgIn('⚠️ <b>Nota para el equipo:</b> este cliente no recibiría nada.\n\nSu teléfono no está registrado en Odoo, así que no se le puede crear el acceso ni enviarle sus credenciales.\n\n👉 El asesor debe <b>registrar el número en Odoo</b> y reintentar.');
+    log('Error','Teléfono <b>NO existe</b> en Odoo → la bienvenida NO se dispara (el cliente no recibe nada)', ['err','✗ bloqueado']);
+    log('n8n','Alerta interna al asesor de la venta: <b>registrar el número</b> y reintentar', ['warn','⚠ acción humana']);
+    // Lo que vive el cliente: no le llegó nada… así que escribe él mismo.
+    await sleep(1100);
+    await msgOut('Hola, ayer compré mi máquina y todavía no me llega ningún acceso 🤔');
+    log('WhatsApp','Mensaje entrante del cliente');
+    log('Agente IA','buscar_cliente(teléfono) → <b>no encontrado</b>', ['warn','⚠ sin match']);
+    await msgIn('¡Hola! 👋 Gracias por escribirnos.\n\nNo encuentro una compra asociada a <b>este número</b> — seguro tu compra quedó registrada con otro teléfono. Tranquilo, pasa a veces 🙂\n\nYa avisé a tu asesor para que actualice tus datos. <b>En unos minutos te llega todo por aquí</b> ✅');
+    log('n8n','Caso → asesor de la venta (actualizar el teléfono en la ficha del cliente)');
+    await sleep(1600);
+    log('Odoo','El asesor registra el teléfono en la ficha → reintento automático', ['ok','✓ corregido']);
+    log('WhatsApp','Plantilla <b>bienvenida_c4v</b> → cliente', ['ok','✓ entregado']);
+    document.getElementById('odooEstado').innerHTML='<span class="pill ok">registrado</span>';
+    await msgIn('¡Listo! Ya quedaste registrado 🎉\n\n🔑 <b>Tu número de WhatsApp es tu llave</b> — con él entras a tu plataforma, sin contraseñas.\n\n¡Bienvenido a la familia C4V! 🙌',
+      {btns:[{t:'Entrar a mi plataforma',a:'abrir_portal'}]});
   },
 
   async prepara(){
@@ -355,7 +408,7 @@ const EV = {
     log('n8n','Secuencia paso 2 → prepara tu espacio');
     log('WhatsApp','Plantilla <b>prepara_espacio</b> → '+TEL, ['ok','✓ entregado']);
     await msgIn('María, mientras certificamos tu máquina, ganemos tiempo ⚡\n\nPrepara tu espacio y podrás producir <b>el mismo día que llega</b>:\n\n🛒 Estabilizador, extractor, agua destilada\n⚡ 220V en circuito independiente\n🌍 <b>Pozo a tierra</b> (obligatorio)\n🏠 Ambiente ventilado\n\n¿Dudas del espacio? Mándanos una foto y te orientamos.',
-      {btns:[{t:'Ver mi guía completa',a:''}]});
+      {btns:[{t:'Ver mi guía completa',a:'ver_guia'}]});
   },
 
   async certificada(){
@@ -376,7 +429,7 @@ const EV = {
     log('Odoo','Estado → <b>entregada</b>');
     log('WhatsApp','Plantilla <b>primer_corte</b> → '+TEL, ['ok','✓ entregado']);
     await msgIn('📦 ¡Ya tienes tu C4V, María!\n\n<b>No la enciendas sola</b> — te acompañamos hasta tu primer corte.\n\n▶️ Repasa el curso <b>Primeros Pasos</b> antes de encender.',
-      {btns:[{t:'Agendar mi primer corte',a:''},{t:'Ver el curso',a:''}]});
+      {btns:[{t:'Agendar mi primer corte',a:'agendar'},{t:'Ver el curso',a:'ver_curso'}]});
   },
 
   async soporte(){
@@ -413,23 +466,96 @@ const EV = {
     log('n8n','Dispara notificación + encuesta 1-toque');
     log('WhatsApp','Notificación de cierre → '+TEL, ['ok','✓ entregado']);
     await msgIn('🎫 Tu caso <b>#1042</b> quedó <b>resuelto</b>.\n\n¿Te ayudamos bien?',
-      {btns:[{t:'👍 Sí',a:''},{t:'👎 No',a:''}]});
+      {btns:[{t:'👍 Sí',a:'enc_si'},{t:'👎 No',a:'enc_no'}]});
   },
 
   async mantenimiento(){
     log('n8n','Tarea programada · 30 días desde la entrega');
     log('WhatsApp','Plantilla <b>recordatorio_mantenimiento</b> → '+TEL, ['ok','✓ entregado']);
     await msgIn('🔔 Hola María, toca el <b>mantenimiento de tu 6040</b>:\n\n🧽 Limpia el lente y los espejos\n💧 Revisa el agua del chiller\n\nTe toma 10 minutos y alarga la vida de tu máquina.',
-      {btns:[{t:'Ver cómo se hace',a:''}]});
+      {btns:[{t:'Ver cómo se hace',a:'ver_mant'}]});
   },
 
   async bolsa(){
     log('n8n','Nuevo trabajo capturado (zona: Lima) → difusión a clientes');
     log('WhatsApp','Difusión <b>bolsa_trabajos</b> → clientes de Lima', ['ok','✓ entregado']);
     await msgIn('💼 <b>Nuevo trabajo cerca de ti</b> (Lima)\n\n«Necesito cortar 200 llaveros de MDF 3mm»\n\nEste cliente nos buscó a nosotros — <b>te lo pasamos gratis</b>, porque tienes una C4V.\n\n¿Lo tomas?',
-      {btns:[{t:'✋ TOMAR este trabajo',a:''},{t:'Ver más trabajos',a:''}]});
+      {btns:[{t:'✋ TOMAR este trabajo',a:'tomar_trabajo'},{t:'Ver más trabajos',a:'ver_trabajos'}]});
   }
 };
+
+/* ---------- CeVi interactivo: escribe como el cliente y te responde ---------- */
+const MENU = [
+  {t:'🔧 Soporte técnico', a:'menu_soporte'},
+  {t:'💬 Ventas y modelos', a:'menu_comercial'},
+  {t:'👩‍💼 Hablar con un asesor', a:'derivar'}
+];
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+async function cevi(texto){
+  const t = ' ' + norm(texto) + ' ';
+  log('WhatsApp','Mensaje entrante de '+TEL);
+  const clas = (c) => log('Agente IA','Clasificado: <b>'+c+'</b>');
+
+  // Atajos numéricos (costumbre WhatsApp: "responde 1, 2 o 3")
+  if(/^\s*1\s*$/.test(texto)) { clas('opción 1 → soporte'); return accion('menu_soporte','');}
+  if(/^\s*2\s*$/.test(texto)) { clas('opción 2 → comercial'); return accion('menu_comercial','');}
+  if(/^\s*3\s*$/.test(texto)) { clas('opción 3 → asesor'); return EV.derivar(); }
+
+  if(/(asesor|humano|persona|alguien|hablar con)/.test(t)){ clas('pide humano → derivar_asesor()'); return EV.derivar(); }
+
+  if(/(no (se )?enciende|no prende|no da corriente|apagada)/.test(t)){
+    clas('soporte · no enciende');
+    return msgIn('Vamos a revisarlo juntos 🔎 En orden:\n\n1️⃣ ¿El <b>estabilizador</b> está encendido?\n2️⃣ ¿Encendiste primero el <b>chiller</b> y luego la máquina?\n3️⃣ ¿El botón de <b>emergencia</b> está liberado (gíralo)?\n\n¿Encendió?',
+      {btns:[{t:'✅ ¡Ya encendió!',a:'ok_ia'},{t:'❌ Sigue sin encender',a:'crear_ticket'}]});
+  }
+  if(/(no corta|corta mal|a medias|no atraviesa|quema|potencia|corte)/.test(t)){
+    clas('soporte · calidad de corte');
+    return msgIn('Que no corte bien suele ser <b>enfoque, lente sucio o potencia</b> 🔧\n\n¿Quieres que te guíe paso a paso?',
+      {btns:[{t:'🔧 Sí, guíame',a:'seguir_ia'},{t:'👩‍💼 Hablar con una persona',a:'derivar'}]});
+  }
+  if(/(chiller|agua|refriger|enfriador|temperatura)/.test(t)){
+    clas('soporte · chiller');
+    return msgIn('Sobre tu <b>chiller</b> 💧 lo esencial:\n\n• Solo <b>agua destilada</b> (nunca del grifo)\n• Cámbiala cada <b>2-4 semanas</b>\n• Temperatura ideal: <b>15-25 °C</b>\n• Si marca alarma: revisa nivel y que la manguera no esté doblada\n\n¿Se solucionó?',
+      {btns:[{t:'✅ Sí, gracias',a:'ok_ia'},{t:'❌ No, sigo igual',a:'crear_ticket'}]});
+  }
+  if(/(precio|costo|cuanto|cotiza|comprar|modelo|vale)/.test(t)){
+    clas('comercial · precios/modelos');
+    return accion('menu_comercial','');
+  }
+  if(/(curso|aprend|capacit|academ|tutorial|video)/.test(t)){
+    clas('academia');
+    return msgIn('¡Me encanta que quieras aprender! 🎓 Tu Academia está en tu plataforma, con cursos en video:\n\n🔗 <a href="'+PORTAL+'#/academia" target="_blank" rel="noopener">Aprender a usar mi máquina</a>\n\nTodo gratis, de por vida, por ser cliente C4V.');
+  }
+  if(/(certificad)/.test(t)){
+    clas('certificado');
+    return msgIn('Tu máquina tiene el <b>Certificado de Calidad C4V</b> ✅ — probada, calibrada y con piezas originales antes de llegar a ti.\n\n<i>Probada antes de ser tuya.</i>',
+      {doc:{n:'Certificado-C4V-6040-PE-00123.pdf',s:'PDF · 240 kB'}});
+  }
+  if(/(garantia)/.test(t)){
+    clas('garantía');
+    return msgIn('Tu C4V tiene <b>12 meses de garantía</b> 🛡️ y soporte en español los <b>365 días</b>.\n\nSi algo falla, me escribes por aquí y lo resolvemos — y si no puedo yo, te paso con un técnico <b>sin que repitas nada</b>.');
+  }
+  if(/(trabajo|bolsa|cliente para|pedido)/.test(t)){
+    clas('bolsa de trabajos');
+    return msgIn('¡La <b>Bolsa de Trabajos</b>! 💼 Cuando alguien nos pide servicio de corte, te lo pasamos <b>gratis</b> por tener una C4V.\n\n🔗 <a href="'+PORTAL+'#/bolsa" target="_blank" rel="noopener">Ver trabajos disponibles</a>');
+  }
+  if(/(horario|atienden|atencion|abren)/.test(t)){
+    clas('horarios');
+    return msgIn('Te atendemos <b>los 365 días</b> 🙌\n\n🤖 Yo (CeVi) estoy 24/7 por aquí\n👩‍💼 El equipo humano: lun-sáb 9am-7pm (hora Perú)');
+  }
+  if(/(gracias|genial|perfecto|excelente|buenisimo)/.test(t)){
+    clas('agradecimiento');
+    return msgIn('¡Un gusto ayudarte! 😊 Aquí estoy cuando me necesites.\n\nRecuerda: <b>con C4V nunca estás solo</b>.');
+  }
+  if(/(hola|buenas|buenos dias|buen dia|que tal|hey|alo)/.test(t)){
+    clas('saludo');
+    return msgIn('¡Hola María! 👋 Soy <b>CeVi</b>, tu asistente C4V, disponible 24/7.\n\n¿En qué te ayudo hoy?', {btns:MENU});
+  }
+  // No entendido → menú simple de 3 opciones (regla: máx 3)
+  clas('no reconocido → menú');
+  return msgIn('Quiero ayudarte bien y no estoy seguro de haberte entendido 🙈\n\nElige una opción o cuéntamelo con otras palabras:', {btns:MENU});
+}
 
 /* ---------- wiring ---------- */
 let ocupado=false;
@@ -444,10 +570,25 @@ document.querySelectorAll('.ev').forEach(b=>{
     }
   });
 });
+/* Composer: escribe como el cliente y CeVi responde */
+const waInput = document.getElementById('waInput');
+const waSend  = document.getElementById('waSend');
+async function enviar(){
+  const v = waInput.value.trim();
+  if(!v || ocupado) return;
+  waInput.value=''; ocupado=true;
+  try{ await msgOut(v); await cevi(v); }
+  finally{ ocupado=false; waInput.focus(); }
+}
+waSend.addEventListener('click', enviar);
+waInput.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); enviar(); } });
+
 document.getElementById('reset').addEventListener('click', ()=>{
   chat.innerHTML='<div class="dia">HOY</div>';
   logs.innerHTML='<div class="vacio">Pulsa un evento para ver qué pasa por detrás:<br>Odoo → n8n → WhatsApp.</div>';
   document.getElementById('odooEstado').innerHTML='<span class="pill ok">registrado</span>';
+  hoBox.classList.remove('on'); hoBody.innerHTML='';
+  waInput.value='';
   document.querySelectorAll('.ev').forEach(x=>{x.classList.remove('hecho');x.disabled=false});
 });
 </script>
