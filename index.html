@@ -326,10 +326,10 @@ async function accion(a, txt){
     await msgIn('Aquí tienes tu certificado 📄',{doc:{n:'Certificado-C4V-6040-PE-00123.pdf',s:'PDF · 240 kB'}});
   }
   if(a==='abrir_portal'){
-    await msgIn('Entra aquí con tu número 👇\n\n🔗 <a href="'+PORTAL+'" target="_blank" rel="noopener">Tu plataforma C4V</a>\n\nEscribes tu número de WhatsApp y listo — <b>sin contraseñas</b>.');
+    await msgIn('Entra aquí con tu documento 👇\n\n🔗 <a href="'+PORTAL+'" target="_blank" rel="noopener">Tu plataforma C4V</a>\n\nUsas el <b>mismo documento con el que compraste</b> (DNI/RUC) — <b>sin contraseñas</b>.\n\n👉 Lo primero es completar tu <b>guía de Primeros Pasos</b>: es obligatoria y desbloquea el resto de tu portal.');
   }
   if(a==='ver_curso'){
-    await msgIn('Tu curso te espera en la Academia 🎓\n\n🔗 <a href="'+PORTAL+'#/academia" target="_blank" rel="noopener">Aprender a usar mi máquina</a>\n\nEmpieza por <b>«Bienvenida: Tus Primeros Pasos»</b> — son 10 minutos.');
+    await msgIn('Tu Academia C4V te espera 🎓 — <b>gratis de por vida</b>.\n\n🔗 <a href="'+PORTAL+'#/academia" target="_blank" rel="noopener">Aprender a usar mi máquina</a>\n\nEmpieza por <b>«Bienvenida: Tus Primeros Pasos»</b> (10 min). Incluye <b>cursos en video</b>, la guía del software C4VTech y <b>evaluaciones</b> para afianzar lo aprendido.');
   }
   if(a==='ver_guia'){
     await msgIn('Aquí la tienes 👇',{doc:{n:'Guia-preinstalacion-C4V.pdf',s:'PDF · 1.2 MB'}});
@@ -375,7 +375,7 @@ const EV = {
     log('Odoo','N.º de serie asignado: <b>'+SERIE+'</b>');
     log('n8n','Webhook <b>venta_confirmada</b> → disparado');
     log('WhatsApp','Plantilla <b>bienvenida_c4v</b> → '+TEL, ['ok','✓ entregado']);
-    await msgIn('¡Gracias por tu compra, <b>María</b>! 🎉 Ya eres parte de la familia C4V.\n\n🔑 <b>Tu número de WhatsApp es tu llave</b> — con él entras a tu plataforma, sin contraseñas.\n\n🏷️ Tu código de máquina: <b>'+SERIE+'</b>\n\nEstamos preparando tu <b>C4V PRO 6040</b> para darle el Certificado de Calidad C4V.',
+    await msgIn('¡Gracias por tu compra, <b>María</b>! 🎉 Ya eres parte de la familia C4V.\n\n🔑 <b>Este WhatsApp es tu línea directa</b> C4V. Y entras a tu plataforma con tu <b>documento de compra</b> (DNI/RUC), sin contraseñas.\n\n🏷️ Tu código de máquina: <b>'+SERIE+'</b>\n\nEstamos preparando tu <b>C4V PRO 6040</b> para darle el Certificado de Calidad C4V.',
       {btns:[{t:'Entrar a mi plataforma',a:'abrir_portal'},{t:'Empezar mi capacitación',a:'ver_curso'}]});
     await msgIn('Mientras tanto, aquí tienes tu guía para dejar tu espacio listo 👇',
       {doc:{n:'Guia-preinstalacion-C4V.pdf',s:'PDF · 1.2 MB'}, delay:700});
